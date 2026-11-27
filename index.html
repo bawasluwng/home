@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bawaslu Wonogiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F5F7;--tile:#FFFFFF;--ink:#1D1D1F;--muted:#6E6E73;--line:#D2D2D7;
+  --accent:#C8102E;--accent-ink:#FFFFFF;--accent-hover:#A50D26;
+  --dark:#1D1D1F;--dark-ink:#F5F5F7;--dark-muted:#A1A1A6;--glass:rgba(255,255,255,.78);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#000000;--tile:#1C1C1E;--ink:#F5F5F7;--muted:#98989D;--line:#38383A;--accent:#F0455D;--accent-ink:#FFFFFF;--accent-hover:#FF6A7E;--dark:#2C2C2E;--glass:rgba(0,0,0,.72);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#000000;--tile:#1C1C1E;--ink:#F5F5F7;--muted:#98989D;--line:#38383A;--accent:#F0455D;--accent-ink:#FFFFFF;--accent-hover:#FF6A7E;--dark:#2C2C2E;--glass:rgba(0,0,0,.72);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);z-index:30}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.bar{display:flex;align-items:center;gap:24px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;white-space:nowrap}
+.mark{width:28px;height:auto;border-radius:7px;display:block;flex:none}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a,nav summary{list-style:none;cursor:pointer;padding:6px 12px;border-radius:980px;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap;display:block;transition:color .15s}
+nav summary::-webkit-details-marker{display:none}
+nav a:hover,nav summary:hover,nav details[open]>summary{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);font-weight:500}
+nav details{position:relative}
+.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:210px;background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.16);z-index:40}
+.menu a{padding:9px 12px;border-radius:10px;font-size:14px;color:var(--ink)}
+.menu a:hover{background:var(--bg)}
+.menu{animation:pop .18s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero h1,.hero p,.hero .cta,.hero .find{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation-delay:.1s}.hero .cta{animation-delay:.2s}.hero .find{animation-delay:.3s}
+.intro .tile{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms + 380ms)}
+
+html{scroll-behavior:smooth}
+.hero{position:relative;text-align:center;padding:clamp(56px,10vw,112px) 0 clamp(32px,5vw,56px)}
+.hero::before{content:"";position:absolute;inset:-90px 0 auto;height:460px;background:radial-gradient(55% 70% at 50% 0%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 72%);z-index:-1;pointer-events:none}
+.hero h1{font-weight:700;font-size:clamp(38px,7.2vw,80px);line-height:1.04;letter-spacing:-.04em;margin:0 auto;max-width:15ch}
+.hero p{font-size:clamp(18px,2.2vw,24px);line-height:1.4;color:var(--muted);margin:22px auto 0;max-width:34em;letter-spacing:-.015em}
+.cta{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:12px 24px;border-radius:980px;font-size:17px;font-weight:500;transition:background .15s}
+.btn:hover{background:var(--accent-hover)}
+.more{color:var(--accent);font-size:17px}
+.more::after{content:" ›"}
+.more:hover{text-decoration:underline}
+.find{position:relative;max-width:520px;margin:44px auto 0}
+.find input{width:100%;height:52px;border-radius:980px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font:400 17px var(--font);padding:0 56px 0 50px;transition:border-color .15s,box-shadow .15s}
+.find input::placeholder{color:var(--muted)}
+.find input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.find svg{position:absolute;left:20px;top:17px;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.find kbd{position:absolute;right:18px;top:15px;font:500 13px var(--font);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,20px);padding:24px 0 clamp(56px,8vw,96px)}
+.tile{grid-column:span 4;background:var(--tile);border-radius:28px;padding:clamp(24px,3vw,40px) clamp(20px,2.8vw,38px) clamp(10px,1.4vw,22px);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.tile.wide{grid-column:span 8}
+@media (hover:hover){.tile:hover{transform:translateY(-4px);box-shadow:0 22px 48px -22px rgba(0,0,0,.28)}}
+.tile.dark{background:var(--dark);color:var(--dark-ink)}
+.tile h2{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:0}
+.tile .gi{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,transparent);display:grid;place-items:center;margin-bottom:20px}
+.tile .gi svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile.dark .gi{background:rgba(255,255,255,.1)}
+.tile.dark .gi svg{stroke:#FF6A7E}
+.links .li{width:20px;height:20px;flex:none;align-self:center;stroke:var(--muted);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+.tile.dark .li{stroke:var(--dark-muted)}
+.links a:hover .li{stroke:currentColor}
+.tile .desc{color:var(--muted);margin:10px 0 22px;font-size:17px;line-height:1.4}
+.tile.dark .desc{color:var(--dark-muted)}
+.links{list-style:none;margin:auto 0 0;padding:0}
+.tile.wide .links{columns:2;column-gap:40px}
+.links li{break-inside:avoid}
+.links a{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:17px}
+.tile.dark .links a{border-color:rgba(255,255,255,.14)}
+.links .name{flex:1;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.links a:hover .name{transform:translateX(3px)}
+.links .kind{font-size:13px;color:var(--muted)}
+.tile.dark .kind{color:var(--dark-muted)}
+.links a::after{content:"›";color:var(--muted);font-size:20px;line-height:1;transition:transform .15s,color .15s}
+.links a:hover{color:var(--accent)}
+.tile.dark .links a:hover{color:#FF6A7E}
+.links a:hover::after{transform:translateX(3px);color:inherit}
+.searching .tile,.searching .tile.wide{grid-column:span 6}
+.searching .tile.wide .links{columns:1}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0 80px}
+.empty.show{display:block}
+footer{background:var(--bg);border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:900px){.tile,.tile.wide,.searching .tile,.searching .tile.wide{grid-column:span 12}.tile.wide .links{columns:1}}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hero{padding:56px 0 32px}
+  .tile{padding:28px 22px 14px;border-radius:24px}
+  .tile h2{font-size:26px}
+  .brand .long{display:none}
+  .bar{gap:10px}
+  nav{gap:0}
+  nav a,nav summary{padding:10px 8px}
+  nav{overflow-x:auto}
+  .menu{position:fixed;left:14px;right:14px;top:58px}
+  .find kbd{display:none}
+}
+@media (max-width:420px){.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+.hero.sub{padding:clamp(40px,7vw,72px) 0 clamp(20px,3vw,36px)}
+.hero.sub h1{font-size:clamp(32px,5.2vw,58px);max-width:20ch}
+.hero.sub .find{margin-top:28px}
+.back{display:inline-block;color:var(--accent);font-size:15px;margin-bottom:18px}
+.back:hover{text-decoration:underline}
+.tile.full{grid-column:span 12}
+.tile.full .links{columns:2;column-gap:40px}
+nav summary.cur{color:var(--ink);font-weight:500}
+@media (max-width:900px){.tile.full .links{columns:1}}
+.dd{display:flex;gap:10px;align-items:center;margin-top:auto;padding-bottom:14px}
+.dd select{flex:1;min-width:0;height:48px;border-radius:14px;border:1px solid var(--line);background-color:var(--bg);color:var(--ink);font:400 16px var(--font);padding:0 40px 0 14px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238E8E93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.dd select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.dd .go{padding:12px 20px;font-size:16px}
+.dd .go[aria-disabled="true"]{opacity:.4;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#beranda"><img class="mark" src="data:image/png;base64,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" alt="Logo Bawaslu" width="28" height="30"><span>Bawaslu<span class="long"> Wonogiri</span></span></a>
+    <nav aria-label="Menu divisi">
+      <a href="#beranda">Beranda</a>
+      <details><summary>P2H</summary><div class="menu">
+        <a href="#p2h-2025">P2H Kab 2025</a><a href="#p2h-2024">P2H Kab 2024</a><a href="#p2h-kecamatan">P2H Kecamatan</a>
+      </div></details>
+      <details><summary>HPS</summary><div class="menu">
+        <a href="#hukum">Hukum</a><a href="#sengketa">Penyelesaian Sengketa</a>
+      </div></details>
+      <a href="#pp-datin">PP Datin</a>
+      <a href="#sdmo">SDMO</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <a class="back" id="back" href="#beranda" hidden>‹ Beranda</a>
+    <h1 id="ht"></h1>
+    <p id="hp"></p>
+    <div class="cta" id="hcta">
+      <a class="btn" href="https://srikandi.arsip.go.id/" target="_blank" rel="noopener">Buka Srikandi</a>
+      <a class="more" href="https://forms.gle/qGJqtEastDFXWn5fA" target="_blank" rel="noopener">Isi absensi</a>
+    </div>
+    <div class="find">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari dokumen atau formulir" autocomplete="off" aria-label="Cari dokumen atau formulir">
+      <kbd>/</kbd>
+    </div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Tidak ada hasil untuk pencarian ini. Coba kata kunci lain.</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Hak cipta Datin Bawaslu Wonogiri © 2025</span>
+    <span>Bawaslu Kabupaten Wonogiri</span>
+  </div>
+</footer>
+
+<script>
+var D="https://drive.google.com/drive/folders/",S="https://docs.google.com/spreadsheets/d/";
+var HOME=[
+ {t:"Kelembagaan",d:"Arsip, rekap kegiatan, keuangan, dan persuratan internal.",c:"wide",i:[
+  ["Penataan Arsip","folder",D+"1d8M60BSy3iCVcH1AaZLW0SUY-nrdcx-F?usp=sharing"],
+  ["Rekap Kegiatan Bawaslu","sheet",S+"1W_bVSNdcQM3odSgfXyJo9lfaP4jJKs1WQ3erjxZ0dQY/edit?usp=sharing"],
+  ["Tukin dan Uang Makan","folder",D+"1PBGpuf8ggLSoF5PBTPaPSGcECUxPSXmO?usp=sharing"],
+  ["Penomoran Surat 2026","sheet",S+"1UyzqwPc_CDMXkUQKEfNwDFPnkjLG2f_j/edit?usp=sharing&ouid=110532606079337321986&rtpof=true&sd=true"],
+  ["Form A","sheet",S+"110ALuCwiK7ijUG4EjIM26GookE75dj0y/edit?usp=sharing&ouid=110532606079337321986&rtpof=true&sd=true"],
+  ["Pleno 2026","folder",D+"1AMn_rv5XfZWJ4npJHvaWHmC8xO9QUqtk?usp=drive_link"]]},
+ {t:"Persuratan Srikandi",d:"Surat dinas dan perjalanan dinas.",i:[
+  ["Srikandi","situs","https://srikandi.arsip.go.id/"],
+  ["Pembuatan Surat Perjalanan Dinas","situs","https://jateng.rdkspd.bawaslu.go.id/"],
+  ["Form Surat Tugas","folder",D+"140MUogw3ad-qtFCMYM2rWtoS6Z4fzQtw?usp=sharing"]]},
+ {t:"Form F",d:"Laporan pencegahan, online atau format unduhan.",i:[
+  ["Form F Online","situs","https://formpencegahan.bawaslu.go.id/login"],
+  ["Form F Excel","sheet",S+"1X2QZc9BdjfGzmD0nGFjmZ9PW8oN5hkuR/edit?usp=sharing&ouid=110532606079337321986&rtpof=true&sd=true"],
+  ["Format Form F (.docx)","dokumen","https://docs.google.com/document/d/1v_gnA0jRG6o3wl4PM8WSt-2oHtaH8viK/edit?usp=sharing&ouid=110532606079337321986&rtpof=true&sd=true"]]},
+ {t:"Absensi dan laporan",d:"Absensi harian dan laporan kerja WFA/WFH.",i:[
+  ["Absensi","formulir","https://forms.gle/qGJqtEastDFXWn5fA"],
+  ["Laporan WFA dan WFH","folder",D+"16WeZrpj2bQst3yTeMI3yssi2IxnSYFSR"]]},
+ {t:"Notulen dan kalender",d:"Berita humas dan hari libur nasional.",i:[
+  ["Berita Humas","formulir","https://forms.gle/uE4FnrzgmF4gDTXy5"],
+  ["Kalender hari libur Indonesia","situs","https://www.google.com/calendar/embed?color=%2316a765&src=id.indonesian%23holiday@group.v.calendar.google.com"]]}
+];
+var KIND={sheet:"Spreadsheet",folder:"Folder",dokumen:"Dokumen",formulir:"Formulir",situs:"Situs"};
+var P={
+ sheet:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ dokumen:'<path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ formulir:'<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.6 1.6L14 9.5M9 17h6"/>',
+ situs:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>'
+};
+var GI={
+ "Kelembagaan":'<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+ "Persuratan Srikandi":'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+ "Form F":P.formulir,
+ "Absensi dan laporan":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ "Notulen dan kalender":'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>'
+};
+function svg(p,c){return '<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
+KIND.halaman="Halaman";P.halaman='<path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/>';
+function F(n,i){return [n,"folder",D+i]}
+function T(n,i){return [n,"sheet",S+i+"/edit"]}
+function R(n,i){return [n,"formulir","https://docs.google.com/forms/d/"+i+"/edit"]}
+function L(n,u){return [n,"situs",u]}
+function G(n,r){return [n,"halaman",r]}
+var OLD="https://sites.google.com/view/bawaslu-wonogiri2/";
+HOME.splice(1,0,{t:"Divisi",d:"Buka halaman tiap divisi.",k:"halaman",i:[G("P2H","#p2h"),G("HPS","#hps"),G("PP Datin","#pp-datin"),G("SDMO","#sdmo")]});
+var H={t:"Ngawasi Pemilu, Ngluhurake Demokrasi Wonogiri",d:"Dashboard administrasi Bawaslu Kabupaten Wonogiri. Arsip, formulir, dan laporan dalam satu tempat."};
+var KEC="Pracimantoro,Giritontro,Giriwoyo,Batuwarno,Tirtomoyo,Nguntoronadi,Baturetno,Eromoko,Wuryantoro,Manyaran,Selogiri,Wonogiri,Ngadirojo,Sidoharjo,Jatiroto,Kismantoro,Purwantoro,Bulukerto,Slogohimo,Jatisrono,Jatipurno,Girimarto,Karangtengah,Paranggupito,Puhpelem".split(",");function KL(ids){return ids.split(" ").map(function(d,j){return T(KEC[j],d)})}
+function KF(ids){return ids.split(" ").map(function(d,j){return F(KEC[j],d)})}
+var PAGES={
+beranda:{g:HOME},
+p2h:{t:"P2H",d:"Divisi Pencegahan, Partisipasi Masyarakat dan Humas Bawaslu Kabupaten Wonogiri.",g:[{t:"Arsip P2H",d:"Pilih tahun atau jenis arsip.",k:"folder",c:"full",i:[G("Tahun 2025","#p2h-2025"),G("Tahun 2024","#p2h-2024"),G("P2H Kecamatan Pilkada 2024","#p2h-kecamatan"),T("Desa APU dan Pengawasan","18UWPXdEY2e4Ar4UrAPuyOIdPCG5Xq50V")]}]},
+"p2h-2025":{t:"P2H Tahun 2025",d:"Dokumen pencegahan, formulir, dan rekap kegiatan tahun 2025.",b:"#p2h",bt:"P2H",g:[
+ {t:"Kegiatan dan laporan",d:"Program, formulir, dan rekap.",k:"folder",c:"wide",i:[F("Bawaslu Mengajar","1zHGdhVWsYSuaEah6Z-SsRAJAZLMY4jUk"),F("PDPB Tahun 2025","1I9cY7AeQTkJvQQbjhRUv3Q-XYuXTUrek"),F("Form A","1pSZRpNOFUhrDN49ePg9OnWS_oRIeVczp"),F("Form F","1NdirAGI9uSydan-1f4epmzkqlgufodRZ"),F("Memorandum of Understanding (MoU)","1CkdQBwBB7TNkelktmalPxj_hg-gEyfb5"),F("Rekap Kegiatan Tahun 2025","1_8jEl388Qd0ZKIYHnASabbvJ_cDkhq1J"),F("Saka Adhyasta Pemilu Tahun 2025","1d6G9CWYB2sbEH6kHv26IK8IYi2UpAHLS"),R("Form Uji Petik PDPB Tahun 2025","14m1AWoycTyP55b7ejuLl5MxwC49gKBM0UF67ZWFAZ2U")]},
+ {t:"Dokumen Pencegahan",d:"Imbauan, instruksi, SK, dan berita acara.",k:"dokumen",i:[F("Imbauan","1IBaCScA_x5OM4erfHSLHX40ncmntJpBA"),F("Instruksi","1EF5-uuKU3hqMP6AOpMLuR2My9qk-gLkC"),F("Saran Perbaikan","1dB7SIm88jtxXP9VZYOQQIIiz-z7r6EK1"),F("Surat Keputusan (SK)","1SR5iekMToues_nxvdihFaVgyyBLYtJE9"),F("Berita Acara","1AIFjP8udNOdfUSSHN4-BohuzwWIH7Tfn")]}]},
+"p2h-2024":{t:"P2H Tahun 2024",d:"Arsip pencegahan dan data Pemilihan 2024.",b:"#p2h",bt:"P2H",g:[
+ {t:"Data Pemilihan 2024",d:"Kerawanan, daftar pemilih, dan hasil.",k:"folder",c:"wide",i:[F("IKP (Indeks Kerawanan Pemilu)","10fpnHIFb6CdNHQY3tV2CPn3t1exDh_fb"),F("DPT Pemilihan 2024","1kSUwbdgF70l4Iy9EJYILvLSayVw9NmGU"),F("Laporan Akhir","1UTDAgbbK_xKV6EwkWW56tf0tINa1QrNf"),F("TPS Rawan","1daoG1_WjVgjpSg7wQXorE-BREfGXrZEx"),F("Form A","1E2qg2nziflgwwM02qh712M8VnDDlJjk_"),F("Form F","1D6Se2d2jDUj8hAB6IKhrBFzitKiHkV8_"),F("D Hasil Pemilihan Tahun 2024","1rVMzov4r9eHJgScFBuB20Dq4fofsu0b5"),F("DPS Pilkada Tahun 2024","1uk1uToFlCx-gP_zEUbffPwUUADBr_kFF")]},
+ {t:"Dokumen Pencegahan",d:"Instruksi, SK, imbauan, dan berita acara.",k:"dokumen",i:[F("Instruksi","14lg-HdqdSZj1TyayUYsaXRkNooVzmIAy"),F("Surat Keputusan","1vyx6wnPnjWsAWFh_93QsCppK9Y-HzRSZ"),F("Imbauan","1fxd4CtN0uWmj50ynn-wUKUG2vQ90eTZM"),F("Saran Perbaikan","1CRslgmJR0pyMd6ga9LFe0kawJI95NCLT"),F("Berita Acara","14xIbwqUPg1nzaSHaj7cvbj8OcwxqKYBX")]}]},
+"p2h-kecamatan":{t:"P2H Kecamatan",d:"Untuk Panwaslu Kecamatan se-Kabupaten Wonogiri mengisi formulir dan alat kerja pengawasan. Gunakan email Panwaslu Kecamatan masing-masing untuk mengakses.",b:"#p2h",bt:"P2H",g:[
+ {t:"Rekap dan formulir",d:"Form A, rekap pendataan, dan kejadian khusus.",k:"sheet",c:"wide",i:[T("Form A","1amJ24s0HA3NQB9HxEdU_rT-Yz6-J_zQrfeZ-iQZWp-s"),T("Rekap Pendataan Pemilih di TPS","1xBKg5DgNG32TepXbdfxpJLCogeXP4SgNSMqhACMEHvA"),T("Bank Link","1_RIOQiUy62ZRVbVD9DCNQerkQAhhysfMa09ItCrIG6w"),T("Rekap","1J6fFziqPFcZlTtWtOyHjE9w5YqQQ1PRSZ4rxR7_i1aQ"),F("Upload Laporan Akhir","1YtGCkBFWJT-p_F-pS0pQclECVUVKNFfZ"),T("Link Drive Mutungsura Pilkada Kecamatan","1VPy8Nc4sGFXb_-eLeSliALBoT7M1OHNwfNKvf1kOvKg"),T("C. Kejadian Khusus Tingkat TPS","1QPwV0kcICr8ln7UFhLi0QoHQ0ncUEbNV0rLYc02QcEk"),T("C. Kejadian Khusus Tingkat Kecamatan","1VfBh4V82JIRfTe05q2G9p-tagFbkQWBW")]},
+ {t:"Form F per kecamatan",d:"Spreadsheet Form F untuk 25 kecamatan.",k:"sheet",dd:1,i:[["Pracimantoro","1jXPkRkP7qfbX_58XR69NSXxIYYrZOrvS"],["Giritontro","1IOmq7WBl3_2UbKvgWP04JOFDDiX3FuXT"],["Giriwoyo","1M-jsfC78TeMCM3ZkzfzXdW0GLtcarfGo"],["Batuwarno","1T0KONG_O7gf6o8kJTHRedLLl385nK8JP"],["Tirtomoyo","1cRipKRRaA-aKOhnzD9nMPcibppG2Ky86"],["Nguntoronadi","171cbyh0CiRGrI45k_aWNgVFlWnxGZ7n8"],["Baturetno","1QDYhjraWNOx7N-qGR9KLlq1TKTDSPfwP"],["Eromoko","1wkk97d5I-Ol35g1I4SPomlJzDxPgAS0u"],["Wuryantoro","1hWgLNbh09jESpJjwS465HDaIRrRzlB0i"],["Manyaran","1dOs-9i6gOZyeFaRtjGLcovIVSG2n8mCB"],["Selogiri","12nSTl8XOzgAQDzKU0xfiZuleLA-ef7Bs"],["Wonogiri","1rjGuJzGWmBFDS_gFWSUHOwqi6SMCN2Xg"],["Ngadirojo","1Yrhzk2KjdE-KGL2Mf1kYuHQ2wu3yaB1-"],["Sidoharjo","1KDj6VNI2X1hG58tuQT_2jwlNKvTDBnjX"],["Jatiroto","1iKymWQqAEqtIoAm3cx9tGs_hviLYyd2T"],["Kismantoro","1NAT7kUK6I1GzlU9L2oOB8YelSQXshTMp"],["Purwantoro","1z9le6vEJsYG0crnyrnVYfqwI73lkMfkw"],["Bulukerto","1ERsE4d2NtHiyp55k-eVoGMtdGqIi73vw"],["Slogohimo","1NLN2gTxCG4jL2917UKh0WldTTrAV3x8Y"],["Jatisrono","1dduukHYZtfJR-FWnvhw1ybCeGv7fGsMN"],["Jatipurno","1PGLKGkd_jVje4s7dMEFflRCI70EneBjV"],["Girimarto","1OjbsZkr5BoIKsGlDYU_cSRza5Vuw6TQK"],["Karangtengah","1aalD9T9-_5fsf7aMRXcW8tKclpsGLrcb"],["Paranggupito","1_muwVccIUeitc0HVW2jhSQih_nqQh22M"],["Puhpelem","1k25xyUX46re69ybmpQTFW8Mdu3YDMt7_"]].map(function(x){return T(x[0],x[1])})},
+ {t:"AKP Pilgub per kecamatan",d:"Spreadsheet AKP Pemilihan Gubernur 25 kecamatan.",k:"sheet",dd:1,i:KL("1EttBLqsnSgyee9Ss3DjpXlaA0s3k5T-2BV6Telz2U2Y 1Xu_yJWbxUx01Xa9YT6tedW5rWPz33R6JN9jwt7lV9_s 1U9mir869VH7BACYZRT-b5l-2VG_ammp3idS8zHoHKBA 1DLEEvHTlSttHn4slJn3Ud62FUM_7S_fdUOVIu7X6X8g 1z7H0wERZmzRoxxAVlxA88wiNECoosYO08wuNzbvEAH8 1Xeso73W5xSiBDUalsi71E3VbV-Cbwj6iHnGOrt4p_NI 1zBXVzTN8SMH7s4UOtQhUY-KSrk50_6hQFIJSoeWbB9w 1sRviF0fbxl9z13o6cJ0Zk8NGLiik-Ky8JP-LBCOpx7o 1nDHX_C4mD-KBbmcmVPdWK_Yubu9v7r18Hap-BdDzMpU 1gSMh7UXEPF8DXaeBwDR4pjgBlSH58XNeQ3mn54dREIo 1GpL172jo_hjqBo5Jp9EgDyUxAwx14de24u4XW34Z-co 1zE7D55gkYU6-sG3v_3lGtBlQMhjRVtPW1Ba-dbRktlc 1rks_AKispFRVOnOqgzD0MCyZ95QxSZzu06DAr8N_FzM 1_LqnhknWnzfA60-0Z7FyCmMWytzNJ4w_p4xwimkAlQU 14lAJKUwn4RZR4L_gSizaTccKfQBSUJNIW-pwdE8Imvg 1l2bcnD3PKOcQWcvMHAnJ_QorLWX_b0wZDEjynzqp-Pw 1clqiqAnGThdcSTunL7y-DBdny-1dCCE83Fube8UtPhg 10zK5Orefnk57Li0M8OHg5icJeV8mfiqchWXBgtDNLGY 1dZFsp6SQve7dCEL6T6TunTzLHP4eQuIqhHvi29yntuY 1X8xFycPmGONNf01GEe0rF0WODpH5h_uMn3SCAdqlDB4 1K90NZdaDN4B7TAqLyfB8WNLz51KQyu5w8frsJKzE4Rk 1JX5HswyxmtaE6vMrazMKr9De6YnMEsk__vgK6cybMtE 1FhcfaALaeOFB3W5haE8HhkbIjL0SIhjyXtYKiHuAWRY 1Xs57mRoxSqvmJEcKVa1wN1Er7SRA1g0q3zxTvJ_YXxQ 152bqSD8hEy3cfY8YcBwyF7LGBC28wmlgRlOsd5o2NY4")},
+ {t:"AKP Pilbup per kecamatan",d:"Spreadsheet AKP Pemilihan Bupati 25 kecamatan.",k:"sheet",dd:1,i:KL("1vtjZdtCZ1ZrFtcx3nC1UkUlpEJQ7oJpO5wXv6eEvbVg 1S4ziCuWQ2cGLKOSF2OY1_r0l-VBHJY4gaUU4TgRVYVE 1VdOv4I_nTJ68e212M8Tvqsaf6SZ0zKKFhctP8CGA7-I 1mU8OidRvCrYXuVifTpLDWWCc8DEQIJkElOi3dJf7xtM 1phx4Rc5pxQSgYYmCggPXRArMIFM6qCxi6clPUHAP3wU 17gurgGsC2WBcQqD5GuUb_k973-RtwlBBdjzkLtWhols 1HwG7fwk83OZFezij8Zl7ZWy4erWmtMU4fUzW78j3lAA 1qrRTZjA1hQ-VGxyeO57hJEfFc3FVJ3lP15OxN-NjDiY 1TpUZtKYeVM5gFlVZSW8p5LWzADnG0zIZmOgSu3KfYhY 1OiiZxbGZdbpdZZI_zFTXHqlYu2c-FyzzwavSMIOa74g 1kniXVA9opYHIQnm38_wor0h7qEnGgscZOX6XLgnUBCc 1HSHE27S50boXZdOhg5diBfIn-pDijDSn4NT-X1vvJbA 1c5nTjR1-XuidT5fFSdR_4c-zhc8e1IVqEolOjBojIsE 1JqUw5gXmlsVLl4nZKbmWDx_7Po-iitga7GWZqs0j_Rs 1y3QP_UC0pT4Sm4dcehtaN3OIH8P_n8Y7HCFdCNnXjwA 1CpbLtc96XWGWmiKeqc5siLR-QitQkfsVwEDrD8-3BqY 1zvS3dBTQ3eCSwdsbbyNErytX2EMIAQh7WHEVdVJaqwo 1MbVDbkIXhl311O99qaqYlGMTDI-WsYXaBOJZODBNmn0 1gy7ppqsA5M9qBP-LCOWbglW79qzLu7HkWhlo5va3-SE 1ambXJHF8pCQqUyVHYgKJJ7H0wQihzvsW9P3Cy2PC4ak 1mAhYO7VZ9SOZ2XQvFc3ow70gGmB7r5Ja2eux94mI3OY 1zwietBh-xjlP4E9n-fCkMZhwknDRpkv2y7klVLT0tKY 1-yLWUZ57jc-AQIvpD92xrPNKSPqSRvbrepIt4PDhTP4 11Jw3JAF2um8LmwsH4ZZP1ryjmPV8sRupsEQHFqZ8W-o 1i6_-kusLVF83zDhbsD2Rldj_V5aVMbmsi6p3fdMdSDk")},
+ {t:"AKP per kecamatan",d:"Folder Alat Kerja Pengawasan 25 kecamatan.",k:"folder",dd:1,i:KF("1tx_hMH-_IGO8r2uIu8UzyHjWtNzCKOKH 166XlgrcyK6MIrUZ7qQIqLus4QOAi9DaI 1ppXbRfpdV9q6CN-v_maofwrMz9iNH3VJ 1XLYUeRLyYE7j4o-0D3MSfpHfjBrSK4Tj 10xYN-GjhRU7PZkJuMhIFiTs8ayTUwqi0 1XER4tG0X3RXb4dE8JVhlosutrjHTsHF7 1-sAhec-7cqe84iBrNAWYeLL19ufsevni 1sGtiwaA1DdDadhIST9Ol_-n5F8FGL4A- 1wuSU4fqzp0tOFasPkFxfzxInuRAfp-8H 10PsAhuuFkSk_AGowV2KsKmib9ipUwux9 10hXI_XlY0r-5Lg1HhheYZHWuAK-YwViB 1AXDOhgTd4DAWvALXPeDYdQGecrTtvR7L 1hjNPHSKQtk7r7sT-H1oiurKJmDAgWG77 1p13koZzh3C4UyX0q20sy1yYAhD6vKop- 1QOfsjNJM8s3YbojhTtlkx0-MDu-5K2Rh 1MxZ4KxCClXm9TwY1Q7naYZZdbFWnozlI 1vzsZFFDkBuR0DfN_JsbG7mMiOY3dO1se 1SzCGC3VQtyidewsgIkVpgWaJK-lLCB5p 14QF9i0ELzboAB2VC-qxfMQ8h442SoVRQ 17edl-i-zqc5F8R1aRfoE9LL9vrAT_-bS 1hd9XviAIy1t6l6cfe3CfJ17CzjXH725m 15QwLGwzoJTQWfvs13WeV2tcQPmEbaCjv 1uaAvedgbgyN_e3EnuNU2cc-_qCAAzIwN 178QD6TcA-GlAjzPIVOYZXP-k2QQK-iRi 143v_bG4I2FJ_7QQus4Z96VFmhfYGtSEy")}]},
+hps:{t:"HPS",d:"Hukum dan penyelesaian sengketa Bawaslu Kabupaten Wonogiri.",g:[
+ {t:"Bidang",d:"Pilih bidang yang dibutuhkan.",k:"halaman",i:[G("Hukum","#hukum"),G("Penyelesaian Sengketa","#sengketa")]},
+ {t:"Jaringan dokumentasi hukum",d:"Produk hukum Bawaslu dan KPU.",k:"situs",i:[L("JDIH Bawaslu","https://jdih.bawaslu.go.id/produk-hukum/unit-bawaslu?id=3312"),L("JDIH KPU","https://jdih.kpu.go.id/")]}]},
+hukum:{t:"Hukum",d:"Advokasi, regulasi, laporan, dan perselisihan hasil.",b:"#hps",bt:"HPS",g:[{t:"Dokumen hukum",d:"Semua arsip bidang hukum.",k:"folder",c:"full",i:[F("Advokasi Hukum","1M6rafjxVnEq1HYD2Lv-bLcWavDMBsG5X"),F("Regulasi","1muy-bRqoGbOp3mBr9s2z9f5_3jnSL7UY"),F("Laporan","1C0OYDH5w43madDK_7jlnEaQzETwndKwj"),F("Perselisihan Hasil Pemilu","1SNazrBtImDbV_sTAfDFjqOzj9PR1MRFN"),F("Perselisihan Hasil Pemilihan","1CHTEd7WB1HBsdpHz30Cin38faV66bhsH")]}]},
+sengketa:{t:"Penyelesaian Sengketa",d:"Dokumen sengketa antar peserta dan antara penyelenggara dengan peserta.",b:"#hps",bt:"HPS",g:[{t:"Arsip sengketa",d:"Semua dokumen penyelesaian sengketa.",k:"folder",c:"full",i:[F("PSAP (Penyelesaian Sengketa Antar Peserta)","1jYItFDZiWk3AR4ht9-zg1T3aTWpr4GRi"),F("PSPP (Penyelesaian Sengketa Penyelenggara dengan Peserta)","1M_0Yg1b5xyQrbpOyIPRpiGjTnTeGJrLP"),F("Buku","14hraDvg2IHTvyZDbKVNHM1qmIHCu0Tis"),F("Laporan","1DoRYvSyP_t6X_Pq7opEuYMutUjszlJsZ"),F("Pencalonan","15ATMEdwB49bsOuKFlN1XZGJAkCuMKwyg"),F("Pemutakhiran Data Parpol Berkelanjutan","1txc9G8OjYhOMixTo2OpQHGsPRrsrFV1j")]}]},
+"pp-datin":{t:"Penanganan Pelanggaran",d:"Bank link penanganan pelanggaran Bawaslu Wonogiri. Gunakan email lembaga Panwaslu Kecamatan untuk input atau edit data.",g:[
+ {t:"Rekap dan laporan",d:"Rekap kampanye, STTP, APK, dan barang dugaan pelanggaran.",k:"sheet",c:"wide",i:[T("Rekap Kampanye","1akTZw3kamohxRwR9aELv4ny8BW2ilyEz4FDJQgzA9JU"),T("Barang Dugaan Pelanggaran (BDP)","1WFWeqsJOMeHGlbOf6-CGzrvKig0R_S4l"),F("Laporan","1HgFxKhykDACNDSUvlkMJPitKl6As8P7d"),T("Rekap STTP","1sQiT-owd7N1tzZXNuFRlUNIEtu7wNhxiJDl4-_2vjLc"),T("Rekap APK dan BK","1rF8v4Bi6Wcud95z8INdWd_DUId8V0pW7CxbOqTPB9Lk")]},
+ {t:"Arsip kasus",d:"Arsip per kecamatan.",k:"folder",i:[F("Giriwoyo","1DpG8syN5SBY953q7v-_OqPRFn9lQeJOb"),F("Pracimantoro","1gv8z_24DoObWe4tQrdbpz42pOTsXECxO"),F("Sidoharjo","1oe2LEA7PAqboIFbjuKYWFnzCk67Tj8c4"),F("Tirtomoyo","1yBO8J7BDbwIEdlkKRVjjbx-COdMv40YN")]},
+ {t:"Pemilu 2024 (money politik)",d:"Netralitas ASN dan dugaan pelanggaran.",k:"folder",c:"wide",i:[F("Netralitas ASN","1XyWnzBqGkOQR0jZBgC3-u66m85d_Zvwd"),F("Dugaan Pelanggaran Tindak Pidana Pemilu","1lEeqYhq7n3Tpq3tFovIjh7_8jrQzRk0q"),F("Dugaan Pelanggaran Pemilu","1lEeqYhq7n3Tpq3tFovIjh7_8jrQzRk0q"),F("Netralitas Kecamatan Baturetno","1fCoMzMUsxgfUUrxo-LieiNVH6V5TPpBU"),F("Dugaan Money Politik","1wbpowRM_UwXA6xRh-mxdPI7ymxq5dR77"),F("Laporan Dugaan Tindak Pidana Pemilu Kecamatan Ngadirojo","1fPAqkUyczCxB83JkgeDnwGzIRmp44zjS")]},
+ {t:"Dokumen Panwaslu Kecamatan",d:"Folder 25 kecamatan.",k:"situs",i:[L("Buka daftar kecamatan (halaman lama)",OLD+"pp-datin")]}]},
+sdmo:{t:"SDM Bawaslu Wonogiri",d:"Data pegawai, penomoran surat, dan digitalisasi arsip.",g:[
+ {t:"Kepegawaian dan persuratan",d:"Dokumen kepegawaian dan penomoran surat keluar.",k:"folder",c:"wide",i:[F("Download Dokumen Kepegawaian","13u5s_m36gdD0WFodYj3sd7pOF5GOEeCn"),F("Data Pegawai Bawaslu","1l_JoGUsTtvEFzrLEDFsvziKe6gGCHo7P"),T("Penomoran Surat Keluar Lama","1hbIqBkGejo_rbe-5M4W4v_uogQb0Mj3i2Y8-owLHoq4"),T("Penomoran Surat Keluar 2025","1evybH_2SOAOqRdUHq3dhWIVxJJ1dLixS"),T("Penomoran Surat Keluar 2026","1UyzqwPc_CDMXkUQKEfNwDFPnkjLG2f_j")]},
+ {t:"Digitalisasi arsip",d:"Arsip di Arsipda dan di kantor Bawaslu.",k:"folder",i:[F("Arsip Simpan di Arsipda","15JNh2CEy_N3c2ipxubV8DqEzj10p9IzP"),F("Arsip Musnah di Arsipda","1A-xrZoFjPQwWJAc9XwsAXP33iTANW0Pa"),F("Arsip Permanen di Arsipda","1z2q-J88LnR7yR007zelzE9I2CdmPQaL5"),F("Arsip Simpan di Kantor Bawaslu","1TX0h5QUDhWiEdae0TenIj-Au66Mq2yOc"),F("Arsip Musnah di Kantor Bawaslu","13o4uz8pJtLToQ-PE1IZjJItV6GiPhLFC"),F("Arsip Permanen di Kantor Bawaslu","13a7ZxdByKd0wgcFuZ7B2s0AUDSNvwsP0")]},
+ {t:"Data Panwascam",d:"Pendaftar, data scan, dan laporan akhir Pemilihan 2024.",k:"sheet",c:"wide",i:[T("Data Korsek, Pengelola Keuangan, Non PNS 2024","18M0bREA1yiQNQZ-Bv2nuT0QP_ZpTOfjT"),T("Data Pendaftar Panwascam 2024","1YrSriHDx9n39NzWLAGTq4R2c9e8vvZ0BJCjPfTGsfxs"),T("Data Pendaftar PKD 2024","1qgwKlRCIa3dpjfLHkGfjrug4PSkX_nqH"),F("Data Scan Wascam (Existing dan Baru)","17yjr3xDzWHTe6K_7ad6CH9BisaHIzrgw"),T("Data Scan BA dan Lampiran Wascam 2024","1z0ri9vC48m678Z8Uv-VwQeRQxqiNTQkJQv9bu_hOYz8"),F("LA Panwascam Pemilu 2024","13xuW5S5_9aZgdalJrQvZtOXt3vsJslTR")]}]}
+};
+var grid=document.getElementById("grid"),empty=document.getElementById("empty"),q=document.getElementById("q"),hero=document.getElementById("hero"),ht=document.getElementById("ht"),hp=document.getElementById("hp"),hcta=document.getElementById("hcta"),back=document.getElementById("back"),nav=document.querySelector("nav");
+var CUR=[],tmr;
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function ddTile(g,gx,items){
+  return '<section class="tile" style="--i:'+gx+'"><div class="gi">'+svg(P[g.k]||P.situs,"")+'</div><h2>'+esc(g.t)+'</h2><p class="desc">'+esc(g.d)+'</p><div class="dd"><select aria-label="'+esc(g.t)+'"><option value="">Pilih kecamatan</option>'+items.map(function(x){return '<option value="'+x[2].replace(/"/g,"&quot;")+'">'+esc(x[0])+'</option>'}).join("")+'</select><a class="btn go" href="#" target="_blank" rel="noopener" aria-disabled="true">Buka</a></div></section>';
+}
+function render(term){
+  term=(term||"").trim().toLowerCase();var html="",n=0;
+  CUR.forEach(function(g,gx){
+    var items=g.i.filter(function(x){return !term||(x[0]+" "+g.t+" "+KIND[x[1]]).toLowerCase().indexOf(term)>-1});
+    if(!items.length)return;n+=items.length;if(g.dd){html+=ddTile(g,gx,items);return}
+    html+='<section class="tile '+(g.c||"")+'" style="--i:'+gx+'"><div class="gi">'+svg(GI[g.t]||P[g.k]||P.situs,"")+'</div><h2>'+esc(g.t)+'</h2><p class="desc">'+esc(g.d)+'</p><ul class="links">'+
+      items.map(function(x){var ext=x[1]!=="halaman";return '<li><a href="'+x[2].replace(/"/g,"&quot;")+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+svg(P[x[1]],"li")+'<span class="name">'+esc(x[0])+'</span><span class="kind">'+KIND[x[1]]+'</span></a></li>'}).join("")+
+      '</ul></section>';
+  });
+  grid.innerHTML=html;grid.classList.toggle("searching",!!term);empty.classList.toggle("show",!n);
+}
+function show(){
+  var r=(location.hash||"#beranda").slice(1),pg=PAGES[r];
+  if(!pg){r="beranda";pg=PAGES.beranda}
+  var home=r==="beranda";
+  CUR=pg.g;hero.classList.toggle("sub",!home);
+  ht.textContent=home?H.t:pg.t;hp.textContent=home?H.d:pg.d;hcta.hidden=!home;back.hidden=home;
+  if(!home){back.setAttribute("href",pg.b||"#beranda");back.textContent="‹ "+(pg.bt||"Beranda")}
+  document.title=(home?"":pg.t+" · ")+"Bawaslu Wonogiri";
+  nav.querySelectorAll("a").forEach(function(a){if(a.getAttribute("href")==="#"+r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  nav.querySelectorAll("summary").forEach(function(s){s.classList.toggle("cur",!!s.parentNode.querySelector("a[aria-current]"))});
+  nav.querySelectorAll("details[open]").forEach(function(d){d.open=false});
+  q.value="";render("");
+  grid.classList.add("intro");clearTimeout(tmr);tmr=setTimeout(function(){grid.classList.remove("intro")},1800);
+  window.scrollTo(0,0);
+}
+q.addEventListener("input",function(){render(q.value)});
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}
+  if(e.key==="Escape"){nav.querySelectorAll("details[open]").forEach(function(d){d.open=false})}
+});
+document.addEventListener("click",function(e){
+  nav.querySelectorAll("details[open]").forEach(function(d){if(!d.contains(e.target))d.open=false});
+});
+document.addEventListener("change",function(e){var t=e.target;if(t.tagName==="SELECT"&&t.parentNode.classList.contains("dd")){var a=t.parentNode.querySelector(".go");if(t.value){a.href=t.value;a.removeAttribute("aria-disabled")}else{a.href="#";a.setAttribute("aria-disabled","true")}}});
+window.addEventListener("hashchange",show);
+show();
+</script>
+</body>
+</html>
