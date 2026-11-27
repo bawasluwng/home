@@ -133,6 +133,19 @@ nav summary.cur{color:var(--ink);font-weight:500}
 .dd select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
 .dd .go{padding:12px 20px;font-size:16px}
 .dd .go[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.orgwrap{overflow-x:auto}
+.org{display:block;width:100%;min-width:620px;max-width:820px;height:auto;margin:0 auto}
+.org text{font:500 14px var(--font);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.org .s{font-weight:400;font-size:12px;fill:var(--muted)}
+.org .l{text-anchor:start}
+.org line{stroke:var(--muted);stroke-width:1}
+.org .b{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.org .k{fill:var(--bg);stroke:var(--muted);stroke-width:1}
+.org .h{stroke:var(--muted);stroke-width:1;fill:url(#hatch)}
+.org .w{fill:var(--tile);stroke:var(--line)}
+.org .r{fill:var(--accent)}
+.tile.figure{padding:clamp(16px,3vw,32px)}
+.src-dl{display:inline-block;margin:10px 4px 6px;font-size:15px}
 </style>
 </head>
 <body>
@@ -228,12 +241,23 @@ function R(n,i){return [n,"formulir","https://docs.google.com/forms/d/"+i+"/edit
 function L(n,u){return [n,"situs",u]}
 function G(n,r){return [n,"halaman",r]}
 var OLD="https://sites.google.com/view/bawaslu-wonogiri2/";
-HOME.splice(1,0,{t:"Divisi",d:"Buka halaman tiap divisi.",k:"halaman",i:[G("P2H","#p2h"),G("HPS","#hps"),G("PP Datin","#pp-datin"),G("SDMO","#sdmo")]});
+
 var H={t:"Ngawasi Pemilu, Ngluhurake Demokrasi Wonogiri",d:"Dashboard administrasi Bawaslu Kabupaten Wonogiri. Arsip, formulir, dan laporan dalam satu tempat."};
 var KEC="Pracimantoro,Giritontro,Giriwoyo,Batuwarno,Tirtomoyo,Nguntoronadi,Baturetno,Eromoko,Wuryantoro,Manyaran,Selogiri,Wonogiri,Ngadirojo,Sidoharjo,Jatiroto,Kismantoro,Purwantoro,Bulukerto,Slogohimo,Jatisrono,Jatipurno,Girimarto,Karangtengah,Paranggupito,Puhpelem".split(",");function KL(ids){return ids.split(" ").map(function(d,j){return T(KEC[j],d)})}
 function KF(ids){return ids.split(" ").map(function(d,j){return F(KEC[j],d)})}
+(function(){var k=HOME[0];k.i.push(G("Struktur organisasi Bawaslu Kabupaten kelas A","#struktur"));
+var o=["Rekap Kegiatan Bawaslu","Penomoran Surat 2026","Pleno 2026","Struktur organisasi Bawaslu Kabupaten kelas A","Tukin dan Uang Makan","Penataan Arsip","Form A"];
+k.i=o.map(function(n){return k.i.filter(function(x){return x[0]===n})[0]});
+k.sel={l:"Halaman divisi",i:[["P2H","#p2h"],["HPS","#hps"],["PP Datin","#pp-datin"],["SDMO","#sdmo"]]}})();
+var ORG="<svg class=\"org\" viewBox=\"0 0 680 510\" role=\"img\" aria-label=\"Struktur organisasi Sekretariat Bawaslu kabupaten/kota kelas A\"><defs><pattern id=\"hatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0H7M0 0V7\" stroke=\"#B4B2A9\" stroke-width=\"0.8\" fill=\"none\"/></pattern></defs><line x1=\"340\" y1=\"74\" x2=\"340\" y2=\"106\"/><line x1=\"340\" y1=\"162\" x2=\"340\" y2=\"240\"/><line x1=\"340\" y1=\"195\" x2=\"490\" y2=\"195\"/><line x1=\"109\" y1=\"240\" x2=\"571\" y2=\"240\"/><line x1=\"109\" y1=\"240\" x2=\"109\" y2=\"280\"/><line x1=\"263\" y1=\"240\" x2=\"263\" y2=\"280\"/><line x1=\"417\" y1=\"240\" x2=\"417\" y2=\"280\"/><line x1=\"571\" y1=\"240\" x2=\"571\" y2=\"280\"/><rect class=\"k\" x=\"240\" y=\"30\" width=\"200\" height=\"44\" rx=\"4\"/><text x=\"340\" y=\"52\">Bawaslu kabupaten/kota</text><rect class=\"k\" x=\"210\" y=\"106\" width=\"260\" height=\"56\" rx=\"4\"/><text x=\"340\" y=\"125\">Sekretariat Bawaslu</text><text x=\"340\" y=\"143\">kabupaten/kota kelas A</text><rect class=\"h\" x=\"490\" y=\"167\" width=\"150\" height=\"56\" rx=\"4\"/><rect class=\"w\" x=\"498\" y=\"175\" width=\"134\" height=\"40\" rx=\"2\"/><text x=\"565\" y=\"186\">Kelompok jabatan</text><text x=\"565\" y=\"204\">fungsional</text><rect class=\"b\" x=\"42\" y=\"280\" width=\"134\" height=\"132\" rx=\"4\"/><text class=\"s\" x=\"109\" y=\"337\">Subbagian</text><text x=\"109\" y=\"355\">Administrasi</text><rect class=\"b\" x=\"196\" y=\"280\" width=\"134\" height=\"132\" rx=\"4\"/><text class=\"s\" x=\"263\" y=\"328\">Subbagian</text><text x=\"263\" y=\"346\">Pengawasan</text><text x=\"263\" y=\"364\">pemilu</text><rect class=\"b\" x=\"350\" y=\"280\" width=\"134\" height=\"132\" rx=\"4\"/><text class=\"s\" x=\"417\" y=\"301\">Subbagian</text><text x=\"417\" y=\"319\">Penanganan</text><text x=\"417\" y=\"337\">pelanggaran dan</text><text x=\"417\" y=\"355\">penyelesaian</text><text x=\"417\" y=\"373\">sengketa proses</text><text x=\"417\" y=\"391\">pemilu</text><rect class=\"b\" x=\"504\" y=\"280\" width=\"134\" height=\"132\" rx=\"4\"/><text class=\"s\" x=\"571\" y=\"310\">Subbagian</text><text x=\"571\" y=\"328\">Hukum, hubungan</text><text x=\"571\" y=\"346\">masyarakat,</text><text x=\"571\" y=\"364\">data, dan</text><text x=\"571\" y=\"382\">informasi</text><rect class=\"r\" x=\"42\" y=\"440\" width=\"28\" height=\"3\"/><text class=\"l\" x=\"42\" y=\"466\">Gambar. Struktur organisasi Sekretariat Bawaslu kabupaten/kota kelas A</text><text class=\"s l\" x=\"42\" y=\"486\">Sumber: Peraturan Bawaslu Nomor 1 Tahun 2021, lampiran bagian P (hlm. 71).</text></svg>";
+var ORGCSS=".org text{font:500 14px Arial,Helvetica,sans-serif;fill:#1D1D1F;text-anchor:middle;dominant-baseline:central}.org .s{font-weight:400;font-size:12px;fill:#6E6E73}.org .l{text-anchor:start}.org line{stroke:#6E6E73;stroke-width:1}.org .b{fill:#F5F5F7;stroke:#D2D2D7;stroke-width:1}.org .k{fill:#F5F5F7;stroke:#6E6E73;stroke-width:1}.org .h{stroke:#6E6E73;stroke-width:1;fill:url(#hatch)}.org .w{fill:#fff;stroke:#D2D2D7}.org .r{fill:#C8102E}";
+function figTile(gx){
+  var sa=ORG.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ').replace("</defs>",'</defs><rect width="680" height="510" fill="#fff"/>').replace("</svg>","<style>"+ORGCSS+"</style></svg>");
+  return '<section class="tile full figure" style="--i:'+gx+'"><div class="orgwrap">'+ORG+'</div><a class="more src-dl" download="struktur-sekretariat-bawaslu-kelas-a.svg" href="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sa)+'">Unduh SVG</a></section>';
+}
 var PAGES={
 beranda:{g:HOME},
+struktur:{t:"Struktur organisasi Bawaslu Kabupaten kelas A",d:"Bagan Sekretariat Bawaslu kabupaten/kota kelas A, bersumber dari Peraturan Bawaslu Nomor 1 Tahun 2021.",b:"#beranda",bt:"Beranda",fig:1,g:[{fig:1}]},
 p2h:{t:"P2H",d:"Divisi Pencegahan, Partisipasi Masyarakat dan Humas Bawaslu Kabupaten Wonogiri.",g:[{t:"Arsip P2H",d:"Pilih tahun atau jenis arsip.",k:"folder",c:"full",i:[G("Tahun 2025","#p2h-2025"),G("Tahun 2024","#p2h-2024"),G("P2H Kecamatan Pilkada 2024","#p2h-kecamatan"),T("Desa APU dan Pengawasan","18UWPXdEY2e4Ar4UrAPuyOIdPCG5Xq50V")]}]},
 "p2h-2025":{t:"P2H Tahun 2025",d:"Dokumen pencegahan, formulir, dan rekap kegiatan tahun 2025.",b:"#p2h",bt:"P2H",g:[
  {t:"Kegiatan dan laporan",d:"Program, formulir, dan rekap.",k:"folder",c:"wide",i:[F("Bawaslu Mengajar","1zHGdhVWsYSuaEah6Z-SsRAJAZLMY4jUk"),F("PDPB Tahun 2025","1I9cY7AeQTkJvQQbjhRUv3Q-XYuXTUrek"),F("Form A","1pSZRpNOFUhrDN49ePg9OnWS_oRIeVczp"),F("Form F","1NdirAGI9uSydan-1f4epmzkqlgufodRZ"),F("Memorandum of Understanding (MoU)","1CkdQBwBB7TNkelktmalPxj_hg-gEyfb5"),F("Rekap Kegiatan Tahun 2025","1_8jEl388Qd0ZKIYHnASabbvJ_cDkhq1J"),F("Saka Adhyasta Pemilu Tahun 2025","1d6G9CWYB2sbEH6kHv26IK8IYi2UpAHLS"),R("Form Uji Petik PDPB Tahun 2025","14m1AWoycTyP55b7ejuLl5MxwC49gKBM0UF67ZWFAZ2U")]},
@@ -268,14 +292,16 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function ddTile(g,gx,items){
   return '<section class="tile" style="--i:'+gx+'"><div class="gi">'+svg(P[g.k]||P.situs,"")+'</div><h2>'+esc(g.t)+'</h2><p class="desc">'+esc(g.d)+'</p><div class="dd"><select aria-label="'+esc(g.t)+'"><option value="">Pilih kecamatan</option>'+items.map(function(x){return '<option value="'+x[2].replace(/"/g,"&quot;")+'">'+esc(x[0])+'</option>'}).join("")+'</select><a class="btn go" href="#" target="_blank" rel="noopener" aria-disabled="true">Buka</a></div></section>';
 }
+function selBlock(s){return '<p class="desc" style="margin:20px 0 10px;font-size:15px">'+esc(s.l)+'</p><div class="dd" style="margin-top:0"><select aria-label="'+esc(s.l)+'"><option value="">Pilih divisi</option>'+s.i.map(function(x){return '<option value="'+x[1]+'">'+esc(x[0])+'</option>'}).join("")+'</select><a class="btn go" href="#" rel="noopener" aria-disabled="true">Buka</a></div>'}
 function render(term){
   term=(term||"").trim().toLowerCase();var html="",n=0;
   CUR.forEach(function(g,gx){
+    if(g.fig){if(!term){html+=figTile(gx);n++}return}
     var items=g.i.filter(function(x){return !term||(x[0]+" "+g.t+" "+KIND[x[1]]).toLowerCase().indexOf(term)>-1});
     if(!items.length)return;n+=items.length;if(g.dd){html+=ddTile(g,gx,items);return}
     html+='<section class="tile '+(g.c||"")+'" style="--i:'+gx+'"><div class="gi">'+svg(GI[g.t]||P[g.k]||P.situs,"")+'</div><h2>'+esc(g.t)+'</h2><p class="desc">'+esc(g.d)+'</p><ul class="links">'+
       items.map(function(x){var ext=x[1]!=="halaman";return '<li><a href="'+x[2].replace(/"/g,"&quot;")+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+svg(P[x[1]],"li")+'<span class="name">'+esc(x[0])+'</span><span class="kind">'+KIND[x[1]]+'</span></a></li>'}).join("")+
-      '</ul></section>';
+      '</ul>'+(g.sel&&!term?selBlock(g.sel):"")+'</section>';
   });
   grid.innerHTML=html;grid.classList.toggle("searching",!!term);empty.classList.toggle("show",!n);
 }
@@ -290,7 +316,7 @@ function show(){
   nav.querySelectorAll("a").forEach(function(a){if(a.getAttribute("href")==="#"+r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   nav.querySelectorAll("summary").forEach(function(s){s.classList.toggle("cur",!!s.parentNode.querySelector("a[aria-current]"))});
   nav.querySelectorAll("details[open]").forEach(function(d){d.open=false});
-  q.value="";render("");
+  q.value="";document.querySelector(".find").hidden=!!pg.fig;render("");
   grid.classList.add("intro");clearTimeout(tmr);tmr=setTimeout(function(){grid.classList.remove("intro")},1800);
   window.scrollTo(0,0);
 }
